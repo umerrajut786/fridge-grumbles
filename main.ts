@@ -12,7 +12,11 @@ const entry: string =
 // - "They won't." is the flat two-word verdict, the fridge as the only honest party in the kitchen, and it sets up the closing order.
 // - "Close the door — we're both cold" ends on shared misery rather than a punchline about food: the fridge suffers the open door too, which makes it a character, not an appliance.
 // - No stock hum/light/cheese gags; the voice is weary and specific, which reads fresh against a field of generic fridge puns.
+// Revision after a read-aloud pass: kept the weary three-beat rhythm
+// (grumble, verdict, order) and added a padding guard so the submitted
+// text is byte-for-byte the spoken line, nothing more.
 const cap = 139;
+if (entry !== entry.trim()) throw new Error('Entry must not be padded');
 for (const cue of ['2 AM again', 'leftovers', 'apologise first', 'Close the door', "we're both cold"]) {
   if (!entry.includes(cue)) throw new Error(`Missing ${cue}`);
 }
